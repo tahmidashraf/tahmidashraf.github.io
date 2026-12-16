@@ -154,6 +154,23 @@ h2{font-size:clamp(30px,4vw,46px);font-weight:800;letter-spacing:-.03em}
 .links a{font:600 12px "JetBrains Mono",monospace;padding:6px 10px;border-radius:8px;border:1px solid var(--line);color:var(--mu);transition:all .2s}
 .links a:hover{color:var(--a);border-color:var(--a)}
 
+/* education */
+.edu{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.edu-card{position:relative;padding:30px;border-radius:22px;background:var(--card);overflow:hidden;isolation:isolate}
+.edu-card::before{content:"";position:absolute;inset:-60%;z-index:-2;background:conic-gradient(from var(--ang,0deg),transparent 0 70%,var(--a),var(--b),transparent 100%);animation:spin 7s linear infinite}
+.edu-card::after{content:"";position:absolute;inset:1.5px;border-radius:21px;z-index:-1;background:linear-gradient(160deg,#121d36,var(--card))}
+.edu-card+.edu-card::before{animation-delay:-3.5s}
+.edu-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.edu-ico{font-size:30px;display:grid;place-items:center;width:56px;height:56px;border-radius:16px;background:rgba(45,212,191,.1);border:1px solid rgba(45,212,191,.3)}
+.edu-top time{font:500 13px "JetBrains Mono",monospace;color:var(--a)}
+.edu-card h3{font-size:24px;letter-spacing:-.02em}
+.edu-sub{color:var(--b);font-weight:600;font-size:14px;margin:4px 0 10px}
+.edu-uni{font-size:16px;font-weight:600;margin-bottom:16px}
+.edu-uni span{color:var(--mu);font-weight:400}
+.edu-gpa{display:flex;align-items:baseline;gap:8px;margin-bottom:14px}
+.edu-gpa b{font-size:44px;font-weight:800;color:var(--a);letter-spacing:-.03em}
+.edu-gpa span{color:var(--mu)}
+
 /* timeline */
 .timeline{position:relative;padding-left:34px;display:flex;flex-direction:column;gap:22px}
 .tl-line{position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--line)}
@@ -196,6 +213,7 @@ footer{text-align:center;padding:26px;color:var(--mu);font-size:13px;border-top:
   .proj.feature{grid-column:auto;grid-template-columns:1fr}
   .areas{grid-template-columns:1fr 1fr}
   .awards{grid-template-columns:1fr 1fr}
+  .edu{grid-template-columns:1fr}
   .nav nav{display:none}
   .nav .btn-sm{margin-left:auto}
 }

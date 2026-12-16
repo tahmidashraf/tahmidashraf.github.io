@@ -21,10 +21,10 @@
       const el = e.target, to = +el.dataset.count, t0 = performance.now(), d = 1400;
       const step = (t) => {
         const p = Math.min((t - t0) / d, 1);
-        el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
+        const v = to * (1 - Math.pow(1 - p, 3)); const dv = +(el.dataset.div || 1); el.textContent = dv > 1 ? (v / dv).toFixed(2) : Math.round(v);
         if (p < 1) requestAnimationFrame(step);
       };
-      reduce ? (el.textContent = to) : requestAnimationFrame(step);
+      reduce ? (el.textContent = el.dataset.div ? (to / el.dataset.div).toFixed(2) : to) : requestAnimationFrame(step);
       cio.unobserve(el);
     });
   }, { threshold: 0.5 });
